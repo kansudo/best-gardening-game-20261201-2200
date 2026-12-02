@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdant Acres — a four-season garden game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Verdant Acres</h1>
+        <p class="tagline">Plant. Water. Harvest. Mind the seasons.</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat"><span class="stat-label">Coins</span><span id="coins" class="stat-value">40</span></div>
+      <div class="stat"><span class="stat-label">Day</span><span id="dayLabel" class="stat-value">Spring · Day 1</span></div>
+      <div class="stat"><span class="stat-label">Weather</span><span id="weather" class="stat-value">Sunny</span></div>
+      <div class="stat"><span class="stat-label">Score</span><span id="score" class="stat-value">0</span></div>
+    </div>
+    <button id="endDay" type="button">End day <kbd>Space</kbd></button>
+  </header>
+
+  <main id="layout">
+    <aside id="leftPanel" class="panel">
+      <section class="panel-block">
+        <h2>Tools</h2>
+        <div id="tools" role="toolbar" aria-label="Garden tools"></div>
+        <p class="hint" id="toolHint">Pick a tool, then click a plot.</p>
+      </section>
+      <section class="panel-block">
+        <h2>Seed pouch</h2>
+        <ul id="seeds" class="seed-list"></ul>
+        <p class="hint">Seeds cost coins. Buy more below.</p>
+      </section>
+      <section class="panel-block">
+        <h2>Seed shop</h2>
+        <ul id="shop" class="shop-list"></ul>
+      </section>
+    </aside>
+
+    <section id="gardenWrap">
+      <canvas id="garden" width="760" height="560" aria-label="Garden beds"></canvas>
+      <div id="toast" aria-live="polite"></div>
+    </section>
+
+    <aside id="rightPanel" class="panel">
+      <section class="panel-block">
+        <h2>Season calendar</h2>
+        <div id="calendar" class="calendar"></div>
+        <p class="hint" id="seasonNote"></p>
+      </section>
+      <section class="panel-block">
+        <h2>Harvest basket</h2>
+        <ul id="basket" class="basket-list"></ul>
+        <p class="hint">Harvested crops sell at once. Ripe crops glow gold.</p>
+      </section>
+      <section class="panel-block">
+        <h2>Today&rsquo;s order</h2>
+        <div id="order" class="order"></div>
+      </section>
+      <section class="panel-block">
+        <h2>Season goal</h2>
+        <div id="goal" class="goal"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="statusbar">
+    <span id="status">Welcome to Verdant Acres. Plant a seed to begin.</span>
+    <span class="keys">1–4 tools · Space end day · Click a plot to use the tool</span>
+  </footer>
+</div>
+
+<div id="dayModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="dayTitle">
+  <div class="modal-card">
+    <h2 id="dayTitle">Day 1 ends</h2>
+    <ul id="daySummary"></ul>
+    <button id="nextDay" type="button">Start day 2</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
